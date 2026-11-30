@@ -236,55 +236,26 @@
             label = "INPUTPW";
         };
 
-        yibaozhengming: yibaozhengming {
+        qiepingluru: qiepingluru {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
             bindings =
-                <&kp LC(C) &kp DOWN>,
+                <&kp SPACE &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp SPACE>,
                 <&macro_wait_time 100>,
-                <&kp LA(TAB)>,
-                <&macro_wait_time 350>,
-                <&mkp MB1 &kp LC(A)>,
-                <&macro_wait_time 100>,
-                <&kp LC(V)>,
-                <&macro_wait_time 350>,
-                <&kp TAB &kp TAB &kp TAB &kp TAB &kp SPACE>,
-                <&macro_wait_time 350>,
-                <&kp TAB &kp TAB &kp SPACE>;
+                <&kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LS(TAB) &kp LA(TAB)>,
+                <&macro_wait_time 150>,
+                <&kp LC(C) &kp DOWN &kp LA(TAB)>,
+                <&macro_wait_time 150>,
+                <&kp LC(V) &kp TAB>;
 
-            label = "YIBAOZHENGMING";
+            label = "QIEPINGLURU";
         };
 
-        pzsb: pzsb {
+        lurujianyuan: lurujianyuan {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings =
-                <&macro_wait_time 100>,
-                <&kp TAB &kp DOWN &kp ENTER>,
-                <&macro_wait_time 100>,
-                <&kp TAB &kp TAB &kp TAB &kp TAB &kp DOWN &kp DOWN &kp ENTER>,
-                <&macro_wait_time 100>,
-                <&kp TAB &kp TAB &kp TAB &kp TAB &kp TAB &kp TAB &kp TAB &kp TAB &kp TAB &kp ENTER>,
-                <&macro_wait_time 100>;
-
-            label = "PZSB";
-        };
-
-        pz2: pz2 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings =
-                <&kp TAB &kp TAB &kp ENTER &kp TAB &kp TAB &kp TAB &kp TAB &kp F &kp C &kp J &kp SPACE>,
-                <&macro_wait_time 300>,
-                <&kp TAB &kp SPACE>,
-                <&macro_wait_time 300>,
-                <&kp TAB &kp TAB &kp TAB &kp TAB &kp SPACE>,
-                <&macro_wait_time 300>,
-                <&kp TAB &kp TAB &kp TAB &kp TAB &kp ENTER &kp TAB &kp TAB &kp TAB &kp TAB>,
-                <&macro_wait_time 200>,
-                <&kp ESCAPE>;
-
-            label = "PZ2";
+            bindings = <&kp TAB &kp DOWN &kp DOWN &kp ENTER &kp TAB &kp TAB &kp TAB &kp TAB &kp SPACE>;
+            label = "LURUJIANYUAN";
         };
     };
 
@@ -328,10 +299,10 @@
 
         settings-layers {
             bindings = <
-&trans  &kp N1  &kp N2  &kp N3  &kp N4    &kp N5          &kp N7  &kp N8  &kp N9      &kp FSLH   &pw1  &trans
-&trans  &kp F1  &kp F2  &kp F3  &kp F4    &kp F5          &kp N4  &kp N5  &kp N6      &kp STAR   &pw2  &trans
-&trans  &trans  &trans  &trans  &kp CAPS  &kp KP_NUMLOCK  &kp N1  &kp N2  &kp N3      &kp MINUS  &pw3  &trans
-&trans  &trans  &trans  &trans  &trans    &trans          &trans  &kp N0  &kp KP_DOT  &kp PLUS   &pw4  &sc
+&trans  &kp N1  &kp N2  &kp N3  &kp N4    &kp N5          &kp N7  &kp N8  &kp N9      &kp FSLH   &qiepingluru   &trans
+&trans  &kp F1  &kp F2  &kp F3  &kp F4    &kp F5          &kp N4  &kp N5  &kp N6      &kp STAR   &lurujianyuan  &trans
+&trans  &trans  &trans  &trans  &kp CAPS  &kp KP_NUMLOCK  &kp N1  &kp N2  &kp N3      &kp MINUS  &trans         &trans
+&trans  &trans  &trans  &trans  &trans    &trans          &trans  &kp N0  &kp KP_DOT  &kp PLUS   &trans         &trans
             >;
 
             sensor-bindings = <&inc_dec_kp C_VOL_UP C_VOL_DN &inc_dec_kp PG_UP PG_DN>;
@@ -347,7 +318,7 @@
 
             sensor-bindings =
                 <&scroll_vertical_encoder>,
-                // 编码器1：上下滚动,，,,,,,,,,,,,,,,,,,,,
+                // 编码器1：上下滚动,，,,,,,,,,,,,,,,,,,,,,
                 <&scroll_horizontal_encoder>;
 
             // 编码器2：左右滚动
